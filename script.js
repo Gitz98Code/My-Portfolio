@@ -31,9 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (menuOpen && menuClose && navMenu) {
         updateMenuState();
-
         window.addEventListener('resize', debounce(updateMenuState, 100));
-
         menuOpen.addEventListener('click', () => toggleMenu(true));
         menuOpen.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -41,7 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 toggleMenu(true);
             }
         });
-
         menuClose.addEventListener('click', () => toggleMenu(false));
         menuClose.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -52,9 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.querySelectorAll('nav ul li a').forEach(anchor => {
             anchor.addEventListener('click', function () {
-                if (window.innerWidth < 600) {
-                    toggleMenu(false);
-                }
+                if (window.innerWidth < 600) toggleMenu(false);
             });
         });
 
@@ -65,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Tabbed content handling
+    // Tabbed content
     const skillsTab = document.querySelector('#skills-tab');
     if (skillsTab) {
         skillsTab.checked = true;
@@ -86,18 +81,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 targetContent.querySelector('h3')?.focus();
                 AOS.refresh();
             }
-
             document.querySelectorAll('.tab-link').forEach(label => {
                 label.setAttribute('aria-selected', 'false');
             });
             const targetLabel = document.querySelector(`label[for="${this.id}"]`);
-            if (targetLabel) {
-                targetLabel.setAttribute('aria-selected', 'true');
-            }
+            if (targetLabel) targetLabel.setAttribute('aria-selected', 'true');
         });
     });
 
-    // Contact form submission
+    // Contact form
     const contactForm = document.querySelector('.contact-right form');
     const msg = document.getElementById('msg');
     const config = {
@@ -132,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Typing and deleting animation for role text 
+    // Typing effect
     const roles = ['Backend Developer', 'Fullstack Developer'];
     let roleIndex = 0;
     let charIndex = 0;
@@ -162,11 +154,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    if (animatedRole) {
-        type();
-    }
+    if (animatedRole) type();
 
-    // Animate skill progress bars when visible
+    // Animate skill bars
     const skillsSection = document.querySelector('#skills');
     const observer = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting) {
@@ -179,68 +169,42 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { threshold: 0.1 });
     observer.observe(skillsSection);
 
-    // Touch-move effects for mobile view
-    if (window.innerWidth <= 600) {
-        const touchContainers = document.querySelectorAll('#portfolio, #services, #contact, #about');
-        const elementsToTrack = [
-            ...document.querySelectorAll('.work'),
-            ...document.querySelectorAll('.btn'),
-            ...document.querySelectorAll('.social-icons a'),
-            ...document.querySelectorAll('.skill-tags span'),
-            ...document.querySelectorAll('.services-list div')
-        ];
+    // MOBILE TOUCH-HOVER SIMULATION
+    if (/Mobi|Android/i.test(navigator.userAgent)) {
+        const hoverElements = document.querySelectorAll(
+            '.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div'
+        );
 
-        let activeElements = new Set();
+        let currentHover = null;
 
-        const throttleTouchMove = throttle(function (event) {
-            const touch = event.touches[0];
-            const x = touch.clientX;
-            const y = touch.clientY;
-            let element = document.elementFromPoint(x, y);
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            let el = document.elementFromPoint(touch.clientX, touch.clientY);
+            el = el?.closest('.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div');
 
-            if (element && element.matches('i') && element.parentElement.matches('.social-icons a')) {
-                element = element.parentElement;
-            } else {
-                element = element?.closest('.work, .btn, .social-icons a, .skill-tags span, .services-list div');
+            if (currentHover && currentHover !== el) {
+                currentHover.classList.remove('touch-hover');
+                currentHover = null;
             }
 
-            activeElements.forEach(el => {
-                if (el !== element) {
-                    el.classList.remove('touch-active');
-                    activeElements.delete(el);
-                }
-            });
-
-            if (element && elementsToTrack.includes(element)) {
-                element.classList.add('touch-active');
-                activeElements.add(element);
+            if (el && !el.classList.contains('touch-hover')) {
+                el.classList.add('touch-hover');
+                currentHover = el;
             }
-        }, 50);
+        }, { passive: true });
 
-        touchContainers.forEach(container => {
-            container.addEventListener('touchmove', throttleTouchMove, { passive: true });
-        });
-
-        ['touchend', 'touchcancel'].forEach(eventType => {
-            document.addEventListener(eventType, function () {
-                activeElements.forEach(el => {
-                    el.classList.remove('touch-active');
-                    activeElements.delete(el);
-                });
-            }, { passive: true });
-        });
-
-        elementsToTrack.forEach(element => {
-            element.addEventListener('touchstart', function (e) {
-                if (!element.matches('.social-icons a, input[type="submit"]')) {
-                    e.preventDefault();
+        ['touchend', 'touchcancel'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (currentHover) {
+                    currentHover.classList.remove('touch-hover');
+                    currentHover = null;
                 }
             }, { passive: true });
         });
     }
 });
 
-// Throttle function to limit touchmove events
+// THROTTLE FUNCTION
 function throttle(func, limit) {
     let inThrottle;
     return function (...args) {
@@ -252,7 +216,7 @@ function throttle(func, limit) {
     };
 }
 
-// Debounce function for resize events
+// DEBOUNCE FUNCTION
 function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {

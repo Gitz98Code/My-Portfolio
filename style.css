@@ -297,7 +297,7 @@ input[type="radio"]:checked + .tab-link::after {
     border-radius: 8px;
     font-size: 15px;
     font-weight: 400;
-    transition: background 0.3s ease, transform 0.3s ease-in-out;
+    transition: background 0.2s ease, transform 0.2s ease-in-out;
     position: relative;
     overflow: hidden;
 }
@@ -440,7 +440,7 @@ input[type="radio"]:checked + .tab-link::after {
     font-size: 14px;
     font-weight: 300;
     border-radius: 10px;
-    transition: background 0.6s ease-in-out, transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -485,14 +485,14 @@ input[type="radio"]:checked + .tab-link::after {
     border-radius: 10px;
     position: relative;
     overflow: hidden;
-    transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .work img {
     width: 100%;
     border-radius: 10px;
     display: block;
-    transition: transform 0.6s ease-in-out;
+    transition: transform 0.3s ease;
 }
 
 .layer {
@@ -511,7 +511,7 @@ input[type="radio"]:checked + .tab-link::after {
     padding: 0 40px;
     text-align: center;
     font-size: 14px;
-    transition: height 0.6s ease-in-out;
+    transition: height 0.3s ease;
 }
 
 .layer h3 {
@@ -563,7 +563,7 @@ input[type="radio"]:checked + .tab-link::after {
     text-decoration: none;
     color: var(--text-color);
     background: transparent;
-    transition: background 0.5s ease-in-out, color 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover,
@@ -573,12 +573,13 @@ input[type="radio"]:checked + .tab-link::after {
     color: var(--text-color);
     outline: 2px solid var(--text-color);
     outline-offset: 2px;
+    transform: scale(1.05);
 }
 
 .btn.btn2 {
     background: var(--primary-color);
     border: none;
-    transition: background 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .btn.btn2:hover,
@@ -622,7 +623,7 @@ input[type="radio"]:checked + .tab-link::after {
     position: relative;
     z-index: 100;
     pointer-events: auto;
-    transition: color 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .social-icons a:hover,
@@ -753,12 +754,12 @@ form .btn2 {
         position: fixed;
         top: 0;
         right: 0;
-        width: 80vw;
-        max-width: 300px;
+        width: 60vw;
+        max-width: 200px;
         height: 100vh;
         background: var(--primary-color);
         flex-direction: column;
-        padding-top: 80px;
+        padding-top: 60px;
         z-index: 1000;
         transition: right 0.5s;
     }
@@ -773,7 +774,7 @@ form .btn2 {
     }
 
     nav ul li a {
-        font-size: 20px;
+        font-size: 18px;
         color: var(--text-color);
         padding: 4px 0;
     }
@@ -845,7 +846,7 @@ form .btn2 {
     .skill-tags span {
         font-size: 14px;
         padding: 8px 12px;
-        transition: background 0.3s ease-in-out, transform 0.3s ease-in-out;
+        transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .skill-tags span.touch-active {
@@ -914,7 +915,7 @@ form .btn2 {
     }
 
     .services-list div {
-        transition: background 0.6s ease-in-out, transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .services-list div.touch-active {
@@ -924,15 +925,15 @@ form .btn2 {
     }
 
     .work {
-        transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .work img {
-        transition: transform 0.6s ease-in-out;
+        transition: transform 0.3s ease;
     }
 
     .layer {
-        transition: height 0.6s ease-in-out;
+        transition: height 0.3s ease;
     }
 
     .work.touch-active {
@@ -961,6 +962,7 @@ form .btn2 {
         color: var(--text-color);
         outline: 2px solid var(--text-color);
         outline-offset: 2px;
+        transform: scale(1.05);
     }
 
     .btn.btn2.touch-active {
