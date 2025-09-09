@@ -169,39 +169,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { threshold: 0.1 });
     observer.observe(skillsSection);
 
-    // MOBILE TOUCH-HOVER SIMULATION
-    if (/Mobi|Android/i.test(navigator.userAgent)) {
-        const hoverElements = document.querySelectorAll(
-            '.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div'
-        );
+    // SCROLL-BASED HOVER EFFECT
+    const hoverElements = document.querySelectorAll(
+        '.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div'
+    );
 
-        let currentHover = null;
-
-        document.addEventListener('touchmove', (e) => {
-            const touch = e.touches[0];
-            let el = document.elementFromPoint(touch.clientX, touch.clientY);
-            el = el?.closest('.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div');
-
-            if (currentHover && currentHover !== el) {
-                currentHover.classList.remove('touch-hover');
-                currentHover = null;
+    const hoverObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('touch-hover'); // simulate hover
+            } else {
+                entry.target.classList.remove('touch-hover');
             }
-
-            if (el && !el.classList.contains('touch-hover')) {
-                el.classList.add('touch-hover');
-                currentHover = el;
-            }
-        }, { passive: true });
-
-        ['touchend', 'touchcancel'].forEach(evt => {
-            document.addEventListener(evt, () => {
-                if (currentHover) {
-                    currentHover.classList.remove('touch-hover');
-                    currentHover = null;
-                }
-            }, { passive: true });
         });
-    }
+    }, { threshold: 0.1 });
+
+    hoverElements.forEach(el => hoverObserver.observe(el));
 });
 
 // THROTTLE FUNCTION
