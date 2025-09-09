@@ -170,21 +170,24 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(skillsSection);
 
     // SCROLL-BASED HOVER EFFECT
-    const hoverElements = document.querySelectorAll(
-        '.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div'
-    );
+    const isMobile = window.innerWidth <= 600;
+    if (isMobile) {
+        const hoverElements = document.querySelectorAll(
+            '.btn, .btn2, .social-icons a, .work, .skill-tags span, .services-list div, .experience-item, .skill-group'
+        );
 
-    const hoverObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('touch-hover'); // simulate hover
-            } else {
-                entry.target.classList.remove('touch-hover');
-            }
-        });
-    }, { threshold: 0.1 });
+        const hoverObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('touch-active'); // simulate hover
+                } else {
+                    entry.target.classList.remove('touch-active');
+                }
+            });
+        }, { threshold: 0.1 });
 
-    hoverElements.forEach(el => hoverObserver.observe(el));
+        hoverElements.forEach(el => hoverObserver.observe(el));
+    }
 });
 
 // THROTTLE FUNCTION
