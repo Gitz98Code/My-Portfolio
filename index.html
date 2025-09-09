@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Githmi Dewmini - Personal Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Personal portfolio of Githmi Dewmini, a full-stack developer specializing in Spring Boot, Angular, and responsive web design.">
+    <meta name="keywords" content="full-stack developer, Spring Boot, Angular, web development, portfolio">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+</head>
+
+<body>
+    <div id="header">
+        <div class="container">
+            <nav role="navigation">
+                <img src="images/logo.png" class="logo" alt="Portfolio logo">
+                <i class="fa-solid fa-bars" id="menu-open" aria-label="Open navigation menu" aria-expanded="false"
+                    tabindex="0"></i>
+                <ul id="nav-menu">
+                    <li class="close-icon"><i class="fa-solid fa-xmark" id="menu-close"
+                            aria-label="Close navigation menu" tabindex="0"></i></li>
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                <h1 id="static-text">
+                    <span id="line1">Hi, I am</span><br>
+                    <span id="name-text">Githmi Dewmini</span>
+                </h1>
+                <p><span id="animated-role"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="images/user.png" alt="Githmi Dewmini profile picture" loading="lazy">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>
+                        I’m a motivated and enthusiastic full-stack developer with a strong interest in backend
+                        development. I’ve gained solid hands-on experience working with Spring Boot, Spring Security,
+                        RESTful APIs, and Microservices through various personal and academic projects.
+                    </p>
+                    <p>
+                        I'm also familiar with frontend technologies like HTML, CSS, JavaScript, and basic Angular, and
+                        I enjoy building responsive web interfaces alongside scalable backend systems. I continuously
+                        work on improving my skills by exploring real-world concepts and applying them through practical
+                        development work.
+                    </p>
+                    <div class="tab-titles" role="tablist">
+                        <input type="radio" name="tab" id="skills-tab" checked aria-controls="skills">
+                        <label for="skills-tab" class="tab-link" role="tab" aria-selected="true"
+                            tabindex="0">Skills</label>
+                        <input type="radio" name="tab" id="experience-tab" aria-controls="experience">
+                        <label for="experience-tab" class="tab-link" role="tab" aria-selected="false"
+                            tabindex="0">Experience</label>
+                        <input type="radio" name="tab" id="education-tab" aria-controls="education">
+                        <label for="education-tab" class="tab-link" role="tab" aria-selected="false"
+                            tabindex="0">Education</label>
+                    </div>
+                    <div id="skills" class="tab-content active" aria-hidden="false">
+                        <div class="skills-stack" data-aos="fade-up" data-aos-duration="600">
+                            <div class="skill-group" data-aos="fade-up" data-aos-delay="100">
+                                <h3><i class="fa-solid fa-server" aria-hidden="true"></i> Backend Development</h3>
+                                <div class="skill-tags">
+                                    <span data-skill="Spring Boot" data-proficiency="90">Spring Boot</span>
+                                    <span data-skill="Spring Security" data-proficiency="85">Spring Security</span>
+                                    <span data-skill="RESTful APIs" data-proficiency="90">RESTful APIs</span>
+                                    <span data-skill="Microservices" data-proficiency="80">Microservices</span>
+                                    <span data-skill="Node.js" data-proficiency="75">Node.js</span>
+                                    <span data-skill="PHP" data-proficiency="70">PHP</span>
+                                </div>
+                            </div>
+                            <div class="skill-group" data-aos="fade-up" data-aos-delay="200">
+                                <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Frontend Development</h3>
+                                <div class="skill-tags">
+                                    <span data-skill="HTML, CSS, JavaScript" data-proficiency="85">HTML, CSS, JavaScript</span>
+                                    <span data-skill="Angular" data-proficiency="70">Angular</span>
+                                    <span data-skill="Responsive Web Design" data-proficiency="80">Responsive Web Design</span>
+                                </div>
+                            </div>
+                            <div class="skill-group" data-aos="fade-up" data-aos-delay="300">
+                                <h3><i class="fa-solid fa-tools" aria-hidden="true"></i> Tools, IDEs & UI/UX</h3>
+                                <div class="skill-tags">
+                                    <span data-skill="NetBeans" data-proficiency="85">NetBeans</span>
+                                    <span data-skill="IntelliJ IDEA" data-proficiency="90">IntelliJ IDEA</span>
+                                    <span data-skill="Postman" data-proficiency="80">Postman</span>
+                                    <span data-skill="Maven" data-proficiency="85">Maven</span>
+                                    <span data-skill="Visual Studio" data-proficiency="75">Visual Studio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="experience" class="tab-content" aria-hidden="true">
+                        <div class="timeline" data-aos="fade-up" data-aos-duration="600">
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="25">
+                                <h3>Web Design Project – ADHD Kids Zone Website</h3>
+                                <p class="exp-date">(2024)</p>
+                                <ul class="exp-details">
+                                    <li>Designed and developed a website using HTML, CSS, and PHP for children with ADHD</li>
+                                    <li>Integrated fun games to improve focus and attention span</li>
+                                    <li>Designed content for parents to guide kids and learn more about ADHD</li>
+                                    <li>Prioritized user-friendly UI/UX and Responsive layout</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="50">
+                                <h3>Java Standalone App – Library Management System</h3>
+                                <p class="exp-date">(Built using NetBeans | 2023)</p>
+                                <ul class="exp-details">
+                                    <li>Developed a desktop application using Java and OOP principles</li>
+                                    <li>Managed book records, borrowing/return system, and search features</li>
+                                    <li>Designed GUI using Swing in NetBeans IDE</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="75">
+                                <h3>EmployeeConnect</h3>
+                                <p class="exp-date">(Skill-building | 2025)</p>
+                                <ul class="exp-details">
+                                    <li>Developed a Spring Boot microservice application to manage employees, departments, and organizations</li>
+                                    <li>Designed and integrated RESTful APIs for efficient communication between services</li>
+                                    <li>Implemented MySQL database with JPA/Hibernate for data persistence</li>
+                                    <li>Applied microservice architecture with Eureka service discovery and Spring Cloud components</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="100">
+                                <h3>Personal Portfolio Website</h3>
+                                <p class="exp-date">(2025)</p>
+                                <ul class="exp-details">
+                                    <li>Created and deployed a responsive portfolio using HTML, CSS, and JavaScript</li>
+                                    <li>Used AOS.js for animations and custom typing effect</li>
+                                    <li>Designed to showcase my skills and projects professionally</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="education" class="tab-content" aria-hidden="true">
+                        <div class="timeline" data-aos="fade-up" data-aos-duration="600">
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="25">
+                                <h3>BSc (Hons) Computing and Software Engineering</h3>
+                                <p class="exp-date">Cardiff Metropolitan University | Ongoing</p>
+                                <ul class="exp-details">
+                                    <li>Currently pursuing a Bachelor's degree covering programming fundamentals, databases, and system analysis</li>
+                                    <li>Expected to graduate in 2026</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item" data-aos="fade-up" data-aos-delay="50">
+                                <h3>Additional Learning</h3>
+                                <p class="exp-date">Online Course | 2025</p>
+                                <ul class="exp-details">
+                                    <li>Completed hands-on training in Spring Boot, Spring Security, and RESTful APIs</li>
+                                    <li>Built backend projects using microservices architecture</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <i class="fa-solid fa-code"></i>
+                    <h2>Web Design</h2>
+                    <p>Creating clean and responsive websites using HTML, CSS, and JavaScript to deliver great user experiences.</p>
+                    <a href="#portfolio">Learn more</a>
+                </div>
+                <div>
+                    <i class="fa fa-leaf"></i>
+                    <h2>Backend Development with Spring Boot</h2>
+                    <p>Building secure, scalable RESTful APIs and microservices with Spring Boot and Spring Security for robust backend solutions.</p>
+                    <a href="#portfolio">Learn more</a>
+                </div>
+                <div>
+                    <i class="fa-brands fa-angular"></i>
+                    <h2>Web Development</h2>
+                    <p>Developing dynamic and interactive web applications using Angular, often integrated seamlessly with Spring Boot backends.</p>
+                    <a href="#portfolio">Learn more</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio">
+        <div class="container">
+            <h1 class="sub-title">My Work</h1>
+            <div class="work-list">
+                <div class="work">
+                    <img src="images/work1.png" alt="ADHD Kids Zone Website" loading="lazy">
+                    <div class="layer">
+                        <h3>ADHD Kids Zone Website</h3>
+                        <p>A responsive website designed to support children with ADHD by offering focus-enhancing games under parental guidance. Includes educational content for parents to understand ADHD better.</p>
+                        <a href="https://github.com/Gitz98Code/ADHD-KIDS-ZONE.git"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="images/work2.png" alt="Library Management System" loading="lazy">
+                    <div class="layer">
+                        <h3>Library Management System</h3>
+                        <p>A standalone Java application that allows book and member management, including adding new books, viewing records, and searching borrowed items.</p>
+                        <a href="https://github.com/Gitz98Code/LMS.git"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="images/work3.png" alt="EmployeeConnect Microservices Project" loading="lazy">
+                    <div class="layer">
+                        <h3>EmployeeConnect Microservices Project</h3>
+                        <p>Developed a microservices-based project using Spring Boot, Spring Security, Spring Cloud, and related technologies to explore service discovery, API gateway, inter-service communication, centralized configuration, asynchronous messaging, circuit breakers, and secure RESTful services.</p>
+                        <a href="https://github.com/Gitz98Code/EmployeeConnect.git"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="https://github.com/Gitz98Code" class="btn">See more</a>
+        </div>
+    </div>
+
+    <div id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <h1 class="sub-title">Contact Me</h1>
+                    <p><i class="fa-solid fa-paper-plane"></i> githmidewmini2@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +94 71 516 5214</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/GithmiDewmini"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.linkedin.com/in/githmi-gunarathne"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/Gitz98Code"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    <a href="doc/My_CV.pdf" download class="btn btn2" aria-label="Download Githmi Dewmini's Curriculum Vitae">Download CV</a>
+                </div>
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <label for="name-input">Your Name</label>
+                        <input type="text" id="name-input" name="Name" placeholder="Your Name" required>
+                        <label for="email-input">Your Email</label>
+                        <input type="email" id="email-input" name="email" placeholder="Your Email" required>
+                        <label for="message-input">Your Message</label>
+                        <textarea id="message-input" name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn2">Submit</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Githmi Dewmini. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="script.js"></script>
+</body>
+
+</html>
