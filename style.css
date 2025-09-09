@@ -22,6 +22,20 @@ body {
     color: var(--text-color);
 }
 
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--primary-color);
+    color: var(--text-color);
+    padding: 10px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
 .container {
     padding: 10px 10%;
     position: relative;
@@ -46,7 +60,7 @@ nav #menu-open {
     font-size: 24px;
     color: var(--primary-color);
     cursor: pointer;
-    padding: 15px;
+    padding: 10px;
     background: var(--card-background);
     border-radius: 50%;
     z-index: 1001;
@@ -283,12 +297,13 @@ input[type="radio"]:checked + .tab-link::after {
     border-radius: 8px;
     font-size: 15px;
     font-weight: 400;
-    transition: background 0.3s ease, transform 0.2s ease;
+    transition: background 0.3s ease, transform 0.3s ease-in-out;
     position: relative;
     overflow: hidden;
 }
 
-.skill-tags span:hover {
+.skill-tags span:hover,
+.skill-tags span.touch-active {
     background: rgba(255, 0, 79, 0.2);
     transform: translateX(5px);
 }
@@ -425,7 +440,15 @@ input[type="radio"]:checked + .tab-link::after {
     font-size: 14px;
     font-weight: 300;
     border-radius: 10px;
-    transition: background 0.5s, transform 0.5s;
+    transition: background 0.6s ease-in-out, transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.services-list div:hover,
+.services-list div.touch-active {
+    background: var(--primary-color);
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .services-list div i {
@@ -447,11 +470,6 @@ input[type="radio"]:checked + .tab-link::after {
     display: inline-block;
 }
 
-.services-list div:hover {
-    background: var(--primary-color);
-    transform: translateY(-10px);
-}
-
 #portfolio {
     padding: 50px 0;
 }
@@ -467,13 +485,14 @@ input[type="radio"]:checked + .tab-link::after {
     border-radius: 10px;
     position: relative;
     overflow: hidden;
+    transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
 }
 
 .work img {
     width: 100%;
     border-radius: 10px;
     display: block;
-    transition: transform 0.5s;
+    transition: transform 0.6s ease-in-out;
 }
 
 .layer {
@@ -492,7 +511,7 @@ input[type="radio"]:checked + .tab-link::after {
     padding: 0 40px;
     text-align: center;
     font-size: 14px;
-    transition: height 0.5s;
+    transition: height 0.6s ease-in-out;
 }
 
 .layer h3 {
@@ -518,11 +537,19 @@ input[type="radio"]:checked + .tab-link::after {
     text-align: center;
 }
 
-.work:hover img {
+.work:hover,
+.work.touch-active {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.work:hover img,
+.work.touch-active img {
     transform: scale(1.1);
 }
 
-.work:hover .layer {
+.work:hover .layer,
+.work.touch-active .layer {
     height: 100%;
 }
 
@@ -536,11 +563,12 @@ input[type="radio"]:checked + .tab-link::after {
     text-decoration: none;
     color: var(--text-color);
     background: transparent;
-    transition: background 0.5s, color 0.5s;
+    transition: background 0.5s ease-in-out, color 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
 .btn:hover,
-.btn:focus {
+.btn:focus,
+.btn.touch-active {
     background: var(--primary-color);
     color: var(--text-color);
     outline: 2px solid var(--text-color);
@@ -550,6 +578,15 @@ input[type="radio"]:checked + .tab-link::after {
 .btn.btn2 {
     background: var(--primary-color);
     border: none;
+    transition: background 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.btn.btn2:hover,
+.btn.btn2:focus,
+.btn.btn2.touch-active {
+    background: var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .contact-left {
@@ -580,11 +617,17 @@ input[type="radio"]:checked + .tab-link::after {
     margin-right: 15px;
     color: var(--secondary-color);
     display: inline-block;
-    transition: color 0.5s, transform 0.5s;
+    padding: 10px;
+    line-height: 30px;
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
+    transition: color 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
 .social-icons a:hover,
-.social-icons a:focus {
+.social-icons a:focus,
+.social-icons a.touch-active {
     color: var(--primary-color);
     transform: translateY(-5px);
 }
@@ -625,6 +668,8 @@ form .btn2 {
     font-size: 18px;
     margin-top: 20px;
     cursor: pointer;
+    position: relative;
+    z-index: 10;
 }
 
 #msg {
@@ -698,8 +743,9 @@ form .btn2 {
     nav #menu-open {
         display: block;
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: 15px;
+        right: 15px;
+        padding: 10px;
     }
 
     nav ul {
@@ -707,8 +753,8 @@ form .btn2 {
         position: fixed;
         top: 0;
         right: 0;
-        width: 75vw;
-        max-width: 200px;
+        width: 80vw;
+        max-width: 300px;
         height: 100vh;
         background: var(--primary-color);
         flex-direction: column;
@@ -799,6 +845,12 @@ form .btn2 {
     .skill-tags span {
         font-size: 14px;
         padding: 8px 12px;
+        transition: background 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+
+    .skill-tags span.touch-active {
+        background: rgba(255, 0, 79, 0.2);
+        transform: translateX(5px);
     }
 
     .timeline {
@@ -861,12 +913,64 @@ form .btn2 {
         grid-template-columns: 1fr;
     }
 
+    .services-list div {
+        transition: background 0.6s ease-in-out, transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    }
+
+    .services-list div.touch-active {
+        background: var(--primary-color);
+        transform: translateY(-10px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .work {
+        transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    }
+
+    .work img {
+        transition: transform 0.6s ease-in-out;
+    }
+
+    .layer {
+        transition: height 0.6s ease-in-out;
+    }
+
+    .work.touch-active {
+        transform: scale(1.03);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .work.touch-active img {
+        transform: scale(1.1);
+    }
+
+    .work.touch-active .layer {
+        height: 100%;
+    }
+
     .work-list img {
         width: 100%;
         max-width: 320px;
         height: auto;
         margin: 0 auto;
         display: block;
+    }
+
+    .btn.touch-active {
+        background: var(--primary-color);
+        color: var(--text-color);
+        outline: 2px solid var(--text-color);
+        outline-offset: 2px;
+    }
+
+    .btn.btn2.touch-active {
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-icons a.touch-active {
+        color: var(--primary-color);
+        transform: translateY(-5px);
     }
 
     .contact-left,
@@ -879,6 +983,17 @@ form .btn2 {
         font-size: 16px;
         padding: 12px;
         min-height: 44px;
+    }
+
+    form .btn2 {
+        position: relative;
+        z-index: 10;
+    }
+
+    .social-icons a {
+        position: relative;
+        z-index: 100;
+        pointer-events: auto;
     }
 
     .copyright {

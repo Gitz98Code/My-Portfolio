@@ -9,6 +9,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const menuClose = document.getElementById('menu-close');
     const navMenu = document.getElementById('nav-menu');
 
+    // Toggle menu visibility
+    function toggleMenu(open) {
+        navMenu.classList.toggle('active', open);
+        menuOpen.style.display = open ? 'none' : 'block';
+        menuOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+        (open ? menuClose : menuOpen).focus();
+    }
+
     function updateMenuState() {
         if (window.innerWidth >= 600) {
             navMenu.classList.remove('active');
@@ -26,46 +34,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
         window.addEventListener('resize', debounce(updateMenuState, 100));
 
-        menuOpen.addEventListener('click', function () {
-            navMenu.classList.add('active');
-            menuOpen.style.display = 'none';
-            menuOpen.setAttribute('aria-expanded', 'true');
-            menuClose.focus();
-        });
-
-        menuOpen.addEventListener('keydown', function (e) {
+        menuOpen.addEventListener('click', () => toggleMenu(true));
+        menuOpen.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                navMenu.classList.add('active');
-                menuOpen.style.display = 'none';
-                menuOpen.setAttribute('aria-expanded', 'true');
-                menuClose.focus();
+                toggleMenu(true);
             }
         });
 
-        menuClose.addEventListener('click', function () {
-            navMenu.classList.remove('active');
-            menuOpen.style.display = 'block';
-            menuOpen.setAttribute('aria-expanded', 'false');
-            menuOpen.focus();
-        });
-
-        menuClose.addEventListener('keydown', function (e) {
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        menuClose.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                navMenu.classList.remove('active');
-                menuOpen.style.display = 'block';
-                menuOpen.setAttribute('aria-expanded', 'false');
-                menuOpen.focus();
+                toggleMenu(false);
             }
         });
 
         document.querySelectorAll('nav ul li a').forEach(anchor => {
             anchor.addEventListener('click', function () {
                 if (window.innerWidth < 600) {
-                    navMenu.classList.remove('active');
-                    menuOpen.style.display = 'block';
-                    menuOpen.setAttribute('aria-expanded', 'false');
+                    toggleMenu(false);
                 }
             });
         });
@@ -73,14 +61,11 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('click', function (e) {
             if (!navMenu.classList.contains('active')) return;
             if (e.target.closest('#nav-menu') || e.target === menuOpen) return;
-            navMenu.classList.remove('active');
-            if (window.innerWidth < 600) {
-                menuOpen.style.display = 'block';
-                menuOpen.setAttribute('aria-expanded', 'false');
-            }
+            toggleMenu(false);
         });
     }
 
+    // Tabbed content handling
     const skillsTab = document.querySelector('#skills-tab');
     if (skillsTab) {
         skillsTab.checked = true;
@@ -98,7 +83,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (targetContent) {
                 targetContent.classList.add('active');
                 targetContent.setAttribute('aria-hidden', 'false');
-                AOS.refresh(); 
+                targetContent.querySelector('h3')?.focus();
+                AOS.refresh();
             }
 
             document.querySelectorAll('.tab-link').forEach(label => {
@@ -107,29 +93,39 @@ document.addEventListener('DOMContentLoaded', function () {
             const targetLabel = document.querySelector(`label[for="${this.id}"]`);
             if (targetLabel) {
                 targetLabel.setAttribute('aria-selected', 'true');
-                targetLabel.focus();
             }
         });
     });
 
+    // Contact form submission
     const contactForm = document.querySelector('.contact-right form');
     const msg = document.getElementById('msg');
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbwQqTh--bNhxuMOT8nnspPleCc_7XN2WrsZHEh5eZue2DSQzZMkpBXK5LH2WJun9PYd/exec';
+    const config = {
+        formScriptURL: 'https://script.google.com/macros/s/AKfycbwQqTh--bNhxuMOT8nnspPleCc_7XN2WrsZHEh5eZue2DSQzZMkpBXK5LH2WJun9PYd/exec'
+    };
 
     if (contactForm && msg) {
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            fetch(scriptURL, { method: 'POST', body: new FormData(contactForm) })
+            const email = document.getElementById('email-input').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                msg.textContent = 'Please enter a valid email address.';
+                msg.style.color = '#ff0000';
+                return;
+            }
+            fetch(config.formScriptURL, { method: 'POST', body: new FormData(contactForm) })
                 .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
                     msg.textContent = 'Message Sent Successfully.';
                     msg.style.color = '#61b752';
-                    setTimeout(() => {
-                        msg.textContent = '';
-                    }, 5000);
+                    setTimeout(() => msg.textContent = '', 5000);
                     contactForm.reset();
                 })
                 .catch(error => {
-                    msg.textContent = 'Error sending message. Please try again.';
+                    msg.textContent = error.message.includes('Network')
+                        ? 'Network error. Please check your connection.'
+                        : 'Error sending message. Please try again.';
                     msg.style.color = '#ff0000';
                     console.error('Error!', error.message);
                 });
@@ -170,16 +166,93 @@ document.addEventListener('DOMContentLoaded', function () {
         type();
     }
 
-    // Animate skill progress bars
-    document.querySelectorAll('.skill-tags span[data-proficiency]').forEach(tag => {
-        const proficiency = tag.getAttribute('data-proficiency');
-        tag.style.setProperty('--progress-width', '0%');
-        setTimeout(() => {
-            tag.style.setProperty('--progress-width', `${proficiency}%`);
-        }, 500);
-    });
+    // Animate skill progress bars when visible
+    const skillsSection = document.querySelector('#skills');
+    const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            document.querySelectorAll('.skill-tags span[data-proficiency]').forEach(tag => {
+                const proficiency = tag.getAttribute('data-proficiency');
+                tag.style.setProperty('--progress-width', `${proficiency}%`);
+            });
+            observer.disconnect();
+        }
+    }, { threshold: 0.1 });
+    observer.observe(skillsSection);
+
+    // Touch-move effects for mobile view
+    if (window.innerWidth <= 600) {
+        const touchContainers = document.querySelectorAll('#portfolio, #services, #contact, #about');
+        const elementsToTrack = [
+            ...document.querySelectorAll('.work'),
+            ...document.querySelectorAll('.btn'),
+            ...document.querySelectorAll('.social-icons a'),
+            ...document.querySelectorAll('.skill-tags span'),
+            ...document.querySelectorAll('.services-list div')
+        ];
+
+        let activeElements = new Set();
+
+        const throttleTouchMove = throttle(function (event) {
+            const touch = event.touches[0];
+            const x = touch.clientX;
+            const y = touch.clientY;
+            let element = document.elementFromPoint(x, y);
+
+            if (element && element.matches('i') && element.parentElement.matches('.social-icons a')) {
+                element = element.parentElement;
+            } else {
+                element = element?.closest('.work, .btn, .social-icons a, .skill-tags span, .services-list div');
+            }
+
+            activeElements.forEach(el => {
+                if (el !== element) {
+                    el.classList.remove('touch-active');
+                    activeElements.delete(el);
+                }
+            });
+
+            if (element && elementsToTrack.includes(element)) {
+                element.classList.add('touch-active');
+                activeElements.add(element);
+            }
+        }, 50);
+
+        touchContainers.forEach(container => {
+            container.addEventListener('touchmove', throttleTouchMove, { passive: true });
+        });
+
+        ['touchend', 'touchcancel'].forEach(eventType => {
+            document.addEventListener(eventType, function () {
+                activeElements.forEach(el => {
+                    el.classList.remove('touch-active');
+                    activeElements.delete(el);
+                });
+            }, { passive: true });
+        });
+
+        elementsToTrack.forEach(element => {
+            element.addEventListener('touchstart', function (e) {
+                if (!element.matches('.social-icons a, input[type="submit"]')) {
+                    e.preventDefault();
+                }
+            }, { passive: true });
+        });
+    }
 });
 
+// Throttle function to limit touchmove events
+function throttle(func, limit) {
+    let inThrottle;
+    return function (...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => (inThrottle = false), limit);
+        }
+    };
+}
+
+// Debounce function for resize events
 function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
